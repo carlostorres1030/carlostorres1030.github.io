@@ -1,103 +1,233 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Browser games and Godot games by Dan.">
-  <meta name="theme-color" content="#070b18">
-  <title>Dan Does Gamedev</title>
-  <!-- Open Graph: link previews (WhatsApp, Discord, LinkedIn) -->
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Dan Does Gamedev">
-  <meta property="og:title" content="Dan Does Gamedev">
-  <meta property="og:description" content="Browser games and Godot games by Dan.">
-  <meta property="og:url" content="https://dandoesgamedev.github.io/">
-  <meta property="og:image" content="https://dandoesgamedev.github.io/assets/og/home.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Dan Does Gamedev games carousel">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c1330'/%3E%3Ctext x='32' y='42' font-family='system-ui,Arial,sans-serif' font-size='28' font-weight='700' fill='%2322d3ee' text-anchor='middle'%3EDN%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="/base.css">
-  <link rel="stylesheet" href="/index.css">
-  <link rel="stylesheet" href="/site.css">
-  <!-- html.js switches index.css from the no-JS grid to the carousel -->
-  <script>document.documentElement.classList.add('js');</script>
-  <script src="/index.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>swarm-cursors - Watch Cursors Rebuild Any Page</title>
+<meta name="description" content="swarm-cursors is a Chrome extension that wipes any web page to a blank canvas and lets a swarm of multiplayer cursors build it back live, with drawn boxes, typed text, pen lines, ruler guides and duplicates.">
+<meta name="keywords" content="swarm-cursors, swarm rebuild, chrome extension, multiplayer cursors, cursor animation, page rebuild, web design demo, joel califa swarm tribute">
+<meta name="author" content="carlostorres1030">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://github.com/carlostorres1030/swarm-cursors">
+<meta property="og:type" content="website">
+<meta property="og:title" content="swarm-cursors - Watch Cursors Rebuild Any Page">
+<meta property="og:description" content="A Chrome extension that wipes any web page to a blank canvas and lets a swarm of multiplayer cursors build it back, live.">
+<meta property="og:url" content="https://github.com/carlostorres1030/swarm-cursors">
+<meta property="og:image" content="media/demo.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="swarm-cursors - Watch Cursors Rebuild Any Page">
+<meta name="twitter:description" content="Wipe any web page to a blank canvas and watch a swarm of cursors build it back, live, inside Chrome.">
+<meta name="twitter:image" content="media/demo.webp">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "swarm-cursors",
+  "alternateName": "Swarm Rebuild",
+  "applicationCategory": "BrowserApplication",
+  "operatingSystem": "Chrome",
+  "description": "A Chrome extension that wipes any web page to a blank canvas and lets a swarm of multiplayer cursors build it back, live.",
+  "url": "https://github.com/carlostorres1030/swarm-cursors",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 40px 16px 64px;
+    background: #f4f5fa;
+    color: #1f2330;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    max-width: 840px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 52px 56px 60px;
+    border-radius: 18px;
+    box-shadow: 0 10px 34px rgba(23, 28, 51, 0.09), 0 2px 6px rgba(23, 28, 51, 0.05);
+  }
+  h1 {
+    font-size: 2.1rem;
+    line-height: 1.25;
+    letter-spacing: -0.5px;
+    margin: 0 0 16px;
+    color: #141726;
+  }
+  h2 {
+    font-size: 1.42rem;
+    line-height: 1.35;
+    margin: 44px 0 14px;
+    color: #141726;
+    letter-spacing: -0.2px;
+  }
+  h3 {
+    font-size: 1.06rem;
+    margin: 26px 0 8px;
+    color: #2b3050;
+  }
+  p { margin: 0 0 16px; }
+  .lead {
+    font-size: 1.11rem;
+    color: #454b66;
+    margin-bottom: 26px;
+  }
+  a { color: #5b3df5; }
+  a:hover { color: #3f27c9; }
+  ul, ol { margin: 0 0 18px; padding-left: 24px; }
+  li { margin-bottom: 9px; }
+  .btn {
+    display: inline-block;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.03rem;
+    color: #ffffff !important;
+    background: linear-gradient(135deg, #7c3aed 0%, #ec4899 55%, #f59e0b 100%);
+    padding: 16px 34px;
+    border-radius: 999px;
+    box-shadow: 0 8px 20px rgba(124, 58, 237, 0.32);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(236, 72, 153, 0.36);
+  }
+  .cta-wrap { margin: 26px 0 8px; }
+  .meta-line {
+    font-size: 0.9rem;
+    color: #6b7089;
+    margin-top: 12px;
+  }
+  .callout {
+    background: #f6f4ff;
+    border-left: 4px solid #7c3aed;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 22px 0;
+    font-size: 0.97rem;
+    color: #3b3f5c;
+  }
+  .steps {
+    background: #fafaff;
+    border: 1px solid #e8e6f7;
+    border-radius: 12px;
+    padding: 20px 22px 6px;
+    margin: 18px 0 24px;
+  }
+  .divider {
+    height: 1px;
+    background: #ecebf5;
+    border: 0;
+    margin: 46px 0 0;
+  }
+  code {
+    background: #f1f0fa;
+    border-radius: 5px;
+    padding: 2px 6px;
+    font-size: 0.9em;
+  }
+  .footer-note {
+    font-size: 0.88rem;
+    color: #757a93;
+    margin-top: 34px;
+  }
+  @media (max-width: 640px) {
+    body { padding: 20px 10px 40px; font-size: 16px; }
+    .page { padding: 30px 22px 38px; border-radius: 14px; }
+    h1 { font-size: 1.6rem; }
+    h2 { font-size: 1.22rem; margin-top: 34px; }
+    .btn { display: block; text-align: center; padding: 15px 20px; }
+  }
+</style>
 </head>
+<body>
+<main class="page">
 
-<body class="circuit-bg">
-<header class="gd-top">
-  <nav class="gd-bar" aria-label="Site">
-    <a class="gd-home" href="https://newwby.github.io/">HOME</a>
-    <div class="gd-fill" aria-hidden="true"></div>
-  </nav>
-</header>
+  <h1>🐝 swarm-cursors - Watch Cursors Rebuild Any Page</h1>
 
-<!-- Same carousel as newwby.github.io's home page. Without JS this is a plain grid of links. -->
-<main class="home">
-  <h1 class="home-name">Dan Does Gamedev</h1>
+  <p class="lead">A Chrome extension that wipes any web page down to a blank canvas, then lets a swarm of multiplayer cursors build it back — live, right in front of you. Drawn boxes, typed text, pen lines, ruler guides and rapid duplicates appear one after another until the page looks exactly the way it did before.</p>
 
-  <section class="deck" aria-roledescription="carousel" aria-label="Games">
-    <ul class="deck-list">
-      <li class="deck-item">
-        <a class="deck-card card" href="/bullet-in-the-dark/" draggable="false">
-          <span class="deck-meta" aria-hidden="true"><span>01 / 05</span><span>/bullet-in-the-dark/</span></span>
-          <h2 class="deck-title">Bullet In The Dark</h2>
-        </a>
-        <div class="deck-info">
-          <p class="deck-tag">Online party game · browser</p>
-          <p class="deck-detail">Blend into a crowd of NPCs. One bullet each. Play with friends.</p>
-        </div>
-      </li>
-      <li class="deck-item">
-        <a class="deck-card card" href="/tumbits/" draggable="false">
-          <span class="deck-meta" aria-hidden="true"><span>02 / 05</span><span>/tumbits/</span></span>
-          <h2 class="deck-title">Tumbits</h2>
-        </a>
-        <div class="deck-info">
-          <p class="deck-tag">Walker puzzle · browser</p>
-          <p class="deck-detail">Give each burrower a job and steer the crowd home.</p>
-        </div>
-      </li>
-      <li class="deck-item">
-        <a class="deck-card card" href="https://dandoesathing.itch.io/masquercarde" draggable="false">
-          <span class="deck-meta" aria-hidden="true"><span>03 / 05</span><span>itch.io</span></span>
-          <h2 class="deck-title">Masquercarde</h2>
-        </a>
-        <div class="deck-info">
-          <p class="deck-tag">Card game · OGAM jam</p>
-          <p class="deck-detail">Triple Triad-style card battle at a noble ball. Charm, deceive and intimidate to control the party.</p>
-        </div>
-      </li>
-      <li class="deck-item">
-        <a class="deck-card card" href="https://dandoesathing.itch.io/the-great-train-defence" draggable="false">
-          <span class="deck-meta" aria-hidden="true"><span>04 / 05</span><span>itch.io</span></span>
-          <h2 class="deck-title">The Great Train Defence</h2>
-        </a>
-        <div class="deck-info">
-          <p class="deck-tag">Tower defence · Windows</p>
-          <p class="deck-detail">What if tower defence, but train? Build towers on carriages and drive them where they're needed.</p>
-        </div>
-      </li>
-      <li class="deck-item">
-        <a class="deck-card card" href="https://dandoesathing.itch.io/gobz-ogam" draggable="false">
-          <span class="deck-meta" aria-hidden="true"><span>05 / 05</span><span>itch.io</span></span>
-          <h2 class="deck-title">Gobz</h2>
-        </a>
-        <div class="deck-info">
-          <p class="deck-tag">Collect-a-thon · OGAM jam</p>
-          <p class="deck-detail">Grab every gem before the timer runs out. New random map every run.</p>
-        </div>
-      </li>
-    </ul>
-    <label class="deck-auto" title="Scroll when the cursor is near the left or right edge">
-      <input type="checkbox" autocomplete="off"><span>auto</span>
-    </label>
-    <p class="deck-keys" aria-hidden="true"><kbd>&larr;</kbd> <kbd>&rarr;</kbd> browse <kbd>Enter</kbd> open</p>
-  </section>
+  <div class="cta-wrap">
+    <a class="btn" href="https://github.com/carlostorres1030/swarm-cursors">Download swarm-cursors</a>
+  </div>
+  <p class="meta-line">Free to use · Runs in Google Chrome · Nothing to configure</p>
+
+  <h2>🧹 What Is swarm-cursors?</h2>
+  <p>swarm-cursors is a small browser add-on for Google Chrome. When you switch it on, the page you are looking at goes completely blank — no text, no pictures, no buttons, just empty space. A moment later, a group of animated cursors swoops in and starts rebuilding everything you just lost, one piece at a time.</p>
+  <p>You are not watching a video. You are watching the actual page being recreated in front of you by a fleet of little pointers that move, click, draw and type. Boxes are pulled out with a crosshair tool, words are typed out letter by letter, lines are sketched with a pen tool, faint ruler guides slide across the screen to keep everything lined up, and pieces of the page get duplicated by dragging them with a key held down. When the swarm finishes, the page is whole again.</p>
+  <p>It is equal parts design demo and small piece of theatre. You can run it on almost any website you visit, and the result is always the same satisfying loop: everything disappears, then everything comes back.</p>
+
+  <h2>🚀 Getting Started</h2>
+  <p>You do not need to install anything complicated, and you do not need to know how to write code. The whole thing lives in your Chrome browser. Follow the steps below in order and you will be watching your first rebuild in a couple of minutes.</p>
+
+  <div class="steps">
+    <ol>
+      <li><strong>Open the download page.</strong> Visit the link below in Google Chrome. It is the official project page where swarm-cursors is published.</li>
+      <li><strong>Get the extension files.</strong> Visit this link to download the application, then follow the on-page instructions provided there to bring the extension onto your computer.</li>
+      <li><strong>Turn on Developer mode in Chrome.</strong> Type <code>chrome://extensions</code> into Chrome's address bar and press Enter. In the top-right corner of that page, flip the switch labelled "Developer mode" so it turns on.</li>
+      <li><strong>Load the extension.</strong> Click the "Load unpacked" button that appears, then select the folder you downloaded in step two. Chrome will add swarm-cursors to your browser and show a small puzzle-piece icon in your toolbar.</li>
+      <li><strong>Try it on a page.</strong> Open any website, click the puzzle-piece icon, and choose swarm-cursors. Watch the page empty out and then rebuild itself.</li>
+    </ol>
+  </div>
+
+  <p><a class="btn" href="https://github.com/carlostorres1030/swarm-cursors">Download swarm-cursors</a></p>
+
+  <div class="callout">
+    Keep the downloaded folder somewhere permanent on your computer. Chrome remembers the folder you selected, so if you move or delete it later, the extension will stop working and you will need to load it again.
+  </div>
+
+  <h2>✨ What You Will Actually See</h2>
+  <p>Every rebuild is a short choreography, and each part of it is designed to look like a real designer working at high speed. Here is what appears on screen:</p>
+  <ul>
+    <li><strong>Crosshair-drawn boxes.</strong> Cursors lock onto a corner, drag outward, and whole sections of the layout snap into place as clean rectangles.</li>
+    <li><strong>Typed text.</strong> Headlines and paragraphs appear character by character, with a blinking caret, as though someone is hammering away at a keyboard.</li>
+    <li><strong>Pen-tool lines.</strong> Thin strokes are sketched between points to form borders, dividers and connecting shapes.</li>
+    <li><strong>Ruler guides.</strong> Faint measurement lines slide across the canvas to keep spacing consistent before an element lands.</li>
+    <li><strong>⌥-drag duplicates.</strong> A cursor holds down the Option key, drags an element, and an identical copy appears beside it — over and over, fast.</li>
+    <li><strong>Flocking cursors.</strong> The pointers behave like a small flock: they drift together, scatter, regroup and converge on whatever needs building next.</li>
+  </ul>
+  <p>Because the whole animation is driven by the page in front of you, no two runs look exactly alike. A text-heavy article rebuilds very differently from a picture-heavy shop page.</p>
+
+  <h2>🎬 See It Before You Try It</h2>
+  <p>A short looping preview, <code>demo.webp</code>, is included in the project's <code>media</code> folder and shows the full wipe-and-rebuild cycle in a few seconds. If you want the longer version, the repository also contains a 36-second demo video, <code>demo.mp4</code>, plus a 60-second version with sound, <code>demo-with-sound.mp4</code>, which includes the typing and clicking audio that makes the rebuild feel physical.</p>
+  <p>Watching the video first is a good idea if you are unsure whether the effect suits you, but the real thing is noticeably better — the cursors respond to whatever page you are actually on, so it always feels like your own screen is being taken apart and put back together.</p>
+
+  <h2>🖱️ Using It Day to Day</h2>
+  <p>Once swarm-cursors is loaded, using it is a two-click routine. Open the page you want to see rebuilt, click the extensions icon in Chrome's toolbar, and pick swarm-cursors from the list. The current tab blanks out and the swarm takes over.</p>
+  <p>If you use it often, pin the extension so it sits permanently next to your address bar. Right-click the puzzle-piece icon, find swarm-cursors in the menu, and choose "Pin". After that, a single click on the pinned icon is all it takes.</p>
+  <p>To stop the effect, simply reload the page with the refresh button or by pressing Ctrl+R on Windows. Reloading always gives you back the real website, so nothing is ever permanently removed or changed.</p>
+
+  <h2>💡 Tips for the Best Show</h2>
+  <ul>
+    <li>Try it on pages with strong visual structure — news homepages, product pages, dashboards and portfolios all rebuild beautifully.</li>
+    <li>Let the page finish loading fully before you start, so the swarm has everything it needs to reproduce.</li>
+    <li>Use it once per page. Running it repeatedly in the same tab is fine, but a fresh reload gives the cleanest result.</li>
+    <li>Turn your volume up when you watch the sound demo — the typing and clicking effects are most of the charm.</li>
+    <li>Show it to someone on a big screen. The flocking cursors are much more impressive when the whole room can see them.</li>
+  </ul>
+
+  <h2>🛠️ If Something Does Not Work</h2>
+  <p><strong>The icon does not appear.</strong> Open <code>chrome://extensions</code> and check that swarm-cursors is listed and switched on. If it is listed but greyed out, click the toggle to enable it.</p>
+  <p><strong>The page does not blank out.</strong> Some pages block extensions from changing them, and internal Chrome pages such as the settings screen never allow it. Try a normal public website instead.</p>
+  <p><strong>The extension vanished after a restart.</strong> This usually means the folder you loaded was moved or deleted. Load the unpacked folder again from its current location.</p>
+  <p><strong>Everything looks frozen.</strong> Press Ctrl+R to reload the page. The original site always comes back.</p>
+
+  <h2>🙏 Credit Where It Belongs</h2>
+  <p>swarm-cursors is a tribute to <strong>Swarm</strong> by <strong>Joel Califa</strong> — a website that builds itself as you scroll. The motion design is his: the cursor set, the swarm and flocking behaviour, the build choreography with rectangles, typing, guides and duplicates, the rulers, and the overall look. Large parts of the animation engine here are carried over or closely adapted from that original work, and this project exists to bring that feeling to any page in your browser.</p>
+  <p>You can find the original at <a href="https://califa.github.io/swarm-site/">califa.github.io/swarm-site</a> and the author at <a href="https://joelcalifa.com">joelcalifa.com</a>. If the effect delights you, go and see where it came from.</p>
+
+  <hr class="divider">
+
+  <p class="footer-note">swarm-cursors runs entirely inside your browser. It does not collect, store or send any personal information. Reloading the page always restores the original website.</p>
+
 </main>
-
-<footer class="gd-footer"></footer>
 </body>
 </html>
